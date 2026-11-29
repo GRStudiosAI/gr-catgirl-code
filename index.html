@@ -1,1 +1,82 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GR Catgirl Code</title><link rel="stylesheet" href="style.css"></head><body><header>GR CATGIRL CODE <small>0.1.0 • Development preview</small></header><main><aside><h2>Workspace</h2><p>Local engine connection is not implemented in this preview.</p></aside><section><h1>What are we building?</h1><p>Prepare a coding task for the local Rust engine.</p><label for="task">Task instructions</label><textarea id="task" rows="8" placeholder="Describe your coding task"></textarea><button id="copy">Copy task</button><p id="status" role="status"></p></section></main><footer>GR Studios AI LLC • Where Imagination Meets Intelligence.</footer><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>GR Catgirl Code</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+    <script src="engine-config.js" defer></script>
+    <style>
+      #historyList {
+        display: grid;
+        gap: 8px;
+      }
+
+      .history-item {
+        overflow-wrap: anywhere;
+        text-align: left;
+      }
+    </style>
+    <script src="api.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"><b>GR</b> Studios AI LLC</a>
+      <div class="identity">
+        <h1><span>&lt;/&gt; GR</span> Catgirl Code <span>🐾</span></h1>
+        <p>Where Imagination Meets Intelligence.</p>
+      </div>
+    </header>
+    <div class="layout">
+      <aside class="mascot">
+        <img src="assets/catgirl.webp" alt="GR Catgirl mascot with purple hair accents and cat ears">
+        <section class="panel">
+          <h2>🐾 GR Catgirl Code</h2>
+          <p>AI Coding Assistant</p>
+          <ul>
+            <li>Analyze projects</li>
+            <li>Write and modify code</li>
+            <li>Build and test</li>
+            <li>Debug and repair</li>
+            <li>Explain and improve</li>
+            <li>GitHub integration</li>
+          </ul>
+          <small>Built for coding projects and software development.</small>
+        </section>
+      </aside>
+      <main>
+        <form id="command" class="composer">
+          <label for="prompt" class="sr">Coding instructions</label>
+          <textarea id="prompt" required placeholder="Describe what you want GR Catgirl Code to build, repair or implement..."></textarea>
+          <input id="attachmentInput" type="file" multiple hidden>
+          <div id="attachmentList" class="attachment-list" aria-live="polite"></div>
+          <p id="attachmentMessage" role="status" hidden></p>
+          <div class="toolbar">
+            <label for="model" class="sr">Coding model</label>
+            <select id="model" aria-label="Coding model" disabled>
+              <option value="">Engine default</option>
+            </select>
+            <button type="button" id="attach">＋ Attach files</button>
+            <button class="primary" id="commence" type="submit">➤ Commence</button>
+          </div>
+        </form>
+        <div class="tabs" role="group" aria-label="Task views">
+          <button data-tab="plan" class="active">Implementation Plan</button>
+          <button data-tab="changes">Source Changes</button>
+          <button data-tab="terminal">Terminal Output</button>
+          <button data-tab="build">Build Results</button>
+          <button data-tab="progress">Task Progress</button>
+        </div>
+        <section id="outputPanel" class="panel output" aria-labelledby="viewTitle" hidden>
+          <h2 id="viewTitle" class="sr">Implementation Plan</h2>
+          <pre id="output" aria-live="polite"></pre>
+          <div id="historyList" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+    <footer>GR Studios AI LLC · GR Catgirl Code</footer>
+  </body>
+</html>
